@@ -215,6 +215,32 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     </div>
 
     <div class="card">
+      <h3>SOC Automation Lab: Mimikatz Detection with Email Alerts</h3><div class="meta">WAZUH · SHUFFLE · THEHIVE · SYSMON · MITRE ATT&CK</div>
+      <p>An end-to-end SIEM + SOAR lab. A custom Wazuh rule detects Mimikatz credential dumping on a Windows 10 endpoint. Shuffle then emails the analyst automatically, and the alert arrives as a phone push notification.</p>
+      <p><a href="https://github.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email" target="_blank" rel="noopener">View on GitHub</a></p>
+      <h4>What I built</h4>
+      <ul>
+        <li>Three-host lab on <strong>192.168.56.0/24</strong>: Wazuh server, Windows 10 target (Sysmon + agent), Ubuntu server running Shuffle and TheHive</li>
+        <li>Custom rule <strong>100002</strong> (level 15) detecting mimikatz.exe through Sysmon Event ID 1, mapped to <strong>T1003 OS Credential Dumping</strong></li>
+        <li>Wazuh webhook integration into a Shuffle workflow: Webhook, TheHive, then SMTP email</li>
+      </ul>
+      <h4>Result</h4>
+      <ul>
+        <li>Running Mimikatz on the target produced a Gmail alert in about 2 minutes, plus a phone notification</li>
+        <li>Documented the gaps: filename-only detection can be evaded, so LSASS access detection (Sysmon ID 10) is the next step</li>
+      </ul>
+      <h4>What I learned</h4>
+      <ul>
+        <li>Detection engineering with PCRE2 matching and MITRE ATT&CK mapping</li>
+        <li>SOAR automation, API authentication and Docker Compose troubleshooting</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <a href="https://raw.githubusercontent.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email/main/images/01-architecture-diagram.png" target="_blank" rel="noopener"><img loading="lazy" style="max-width:220px;border-radius:8px" src="https://raw.githubusercontent.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email/main/images/01-architecture-diagram.png" alt="Architecture diagram"></a>
+        <a href="https://raw.githubusercontent.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email/main/images/33-gmail-mimikatz-alert-email.png" target="_blank" rel="noopener"><img loading="lazy" style="max-width:220px;border-radius:8px" src="https://raw.githubusercontent.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email/main/images/33-gmail-mimikatz-alert-email.png" alt="Mimikatz alert email"></a>
+        <a href="https://raw.githubusercontent.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email/main/images/34-mobile-push-notification.png" target="_blank" rel="noopener"><img loading="lazy" style="max-width:220px;border-radius:8px" src="https://raw.githubusercontent.com/Velmurugan-Security07/SOC-Automation-Lab-Mimikatz-Detection-with-Email/main/images/34-mobile-push-notification.png" alt="Phone notification"></a>
+      </div>
+    </div>
+    <div class="card">
       <h3>Cybersecurity Threat Research</h3><div class="meta">THREAT INTELLIGENCE · PDF REPORT</div>
       <p>Task-1 threat report on modern threats and current trends, published with the full PDF on GitHub.</p>
       <ul><li>Identifying and categorising threat vectors</li><li>Matching each threat to mitigation strategies</li><li>Writing a clear security report for awareness</li></ul><br>
